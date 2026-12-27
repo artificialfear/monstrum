@@ -1,5 +1,5 @@
 // Monstrum, kept on this device. Everything's served from here once it's been fetched; the page itself is asked for fresh first, so updates arrive by themselves.
-const C='monstrum',CORE=['./','index.html','files.json','manifest.webmanifest','fonts/fonts.css','art/ink-more.css','art/case.css','icons/icon-192.png'];
+const C='monstrum',CORE=['./','index.html','files.json','manifest.webmanifest','fonts/fonts.css','art/ink-more.css','art/case.css','icons/strings-192.png'];
 const key=u=>{const p=new URL(u,self.registration.scope);return p.origin+p.pathname};
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok&&c.put(key(u),r)).catch(()=>{})))))});
 // After an update, only what changed is thrown away. This runs only when THIS file changes, so build.py stamps it with the update (it didn't until Dec 26, and friends' phones kept every old picture).
@@ -9,4 +9,4 @@ async function piece(r,range){const b=await r.arrayBuffer(),m=/bytes=(\d*)-(\d*)
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;const range=q.headers.get('range'),k=key(q.url);
  if(q.mode==='navigate'||/index\.html$/.test(u.pathname))return e.respondWith((async()=>{const c=await caches.open(C);try{const r=await Promise.race([fetch(q.url,{cache:'no-cache'}),new Promise((_,x)=>setTimeout(()=>x(1),3500))]);if(r.ok){c.put(key('index.html'),r.clone());c.put(key('./'),r.clone())}return r}catch{return await c.match(key('index.html'))||fetch(q)}})());
  e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(k);if(h)return range?piece(h,range):h;const r=await fetch(q,{cache:'no-cache'});if(!range&&r.ok&&r.status===200)c.put(k,r.clone()).catch(()=>{});return r})())});
-// 9593511cc5bb0f75
+// cea10d07496c8a71
