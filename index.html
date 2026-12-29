@@ -1396,8 +1396,8 @@ body:not(.fight):has(#over:not([hidden])) #altar,body.reading #altar{content-vis
 #padring i:nth-of-type(1){left:var(--o);top:var(--o)}#padring i:nth-of-type(2){right:var(--o);top:var(--o);scale:-1 1}#padring i:nth-of-type(3){left:var(--o);bottom:var(--o);scale:1 -1}#padring i:nth-of-type(4){right:var(--o);bottom:var(--o);scale:-1 -1}
 @media(prefers-reduced-motion:reduce){#padring b{animation:none}}
 
-/* every stroke on a phone (strum.js, glow_) */
-#neck{-webkit-tap-highlight-color:transparent}.hitlight_{position:fixed;left:0;right:0;z-index:12;background:rgba(214,14,8,.42);opacity:0;pointer-events:none;will-change:opacity}
+/* no tint from the browser when the guitar's tapped */
+#neck{-webkit-tap-highlight-color:transparent}
 #oss .oplus.h_{color:#f3e7cf;font-size:27px;text-shadow:0 0 3px #000,0 2px 3px #000,0 0 12px #a00c}#oss .oplus.g_{color:#ff6a58;font-size:30px;text-shadow:0 0 4px #000,0 2px 3px #000,0 0 14px #c00}#oss .otag.lh{color:#ff7a68}#oss .oplus.hh_{color:#ff5a36;font-size:38px}#oss .oplus.m_{color:#ff4a34;font-size:32px;text-shadow:0 0 4px #000,0 2px 3px #000,0 0 14px #700}
 #oss .otag.lv_::after{content:'';position:absolute;left:50%;bottom:-8px;width:74px;height:5px;margin-left:-37px;border:1px solid #1a0a05;outline:1px solid #6b4a24;background:linear-gradient(90deg,#c11a10,#7d0a06) left/calc(var(--h)*100%) 100% no-repeat,#120504}
 #oss .oatk{position:absolute;z-index:5;right:calc(max(16px,env(safe-area-inset-right)));bottom:max(24px,env(safe-area-inset-bottom));width:92px;height:92px;padding:0;margin:0;border:0;background:var(--l104) center/100% no-repeat;filter:drop-shadow(0 4px 6px #000);opacity:0;scale:.8;pointer-events:none;transition:opacity .18s,scale .18s;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}#oss .oatk.on{opacity:.92;scale:1;pointer-events:auto}#oss .oatk.odge{background-image:var(--l105);width:72px;height:72px;right:calc(max(16px,env(safe-area-inset-right)) + 4px);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 106px)}#oss .oatk.ogun{background-image:var(--l106);width:72px;height:72px;right:calc(max(16px,env(safe-area-inset-right)) + 82px);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 112px)}
@@ -1519,6 +1519,10 @@ body.strumming #hand{translate:0 47%}
 #sheet>.map .routes::before{display:none}
 #sheet>.map.camped{max-width:760px}#sheet>.map.camped .routes{grid-template-columns:1fr 1fr;gap:8px 14px}
 }
+
+/* the ink with its next move, smaller (Mat, Dec 29, 2:16 pm: "it's too big"). Mostly less ink round the words; the words shrink less. An upright phone has a thin strip instead, left alone. */
+@media not ((max-width:600px)){.inked #intent{zoom:.86}.inked #intent::before{inset:-36px -62px -38px -60px}}
+@media(min-width:601px) and (max-height:520px){.inked #intent{zoom:.8;min-width:100px;min-height:44px;margin:16px 48px 0 auto}.inked #intent::before{inset:-29px -56px -31px -54px}}
 </style>
 <script>
 {
@@ -2543,9 +2547,15 @@ function dealHand(){const H=$('hand');CW=innerWidth<=600?Math.round(Math.max(124
  F.hand.forEach((k,i)=>{let el=cards.get(k);if(!el||el.parentNode!==H){el=build(k);cards.set(k,el);H.append(el);fresh.push(el)}
   else{const n=build(k);if(n._h!==el._h){el.innerHTML=n.innerHTML;el._h=n._h;for(const s of['stuck','s-web','s-hand','owed'])el.classList.toggle(s,n.classList.contains(s))}}
   if(H.children[i]!==el)H.insertBefore(el,H.children[i]||null);const ok=can(k);el.classList.toggle('no',!ok);el.classList.toggle('can',ok&&!busy)});
- arrange();
+ cardFit();arrange();
  if(!quiet())fresh.forEach((el,i)=>{sfx('draw',{at:i*65+70,g:.5,r:.94+i*.03});const p=pile('pdb'),o={duration:430,delay:i*65,fill:'backwards'};backed(el,o);el.animate([{transform:`translate(${p.x}px,${p.y}px) rotate(-24deg) rotateY(-180deg) scale(.16)`,opacity:0},{opacity:1,offset:.12},{transform:`translate(${lerp(p.x,el._x,.55)}px,${Math.min(p.y,el._y)-70}px) rotate(-10deg) rotateY(-90deg) scale(.78)`,offset:.5},{transform:el.style.transform.replace(' scale(',' rotateY(0deg) scale('),opacity:1}],o)});
  if(fresh.length)bump('pdb')}
+/* ---------- The writing on a card in the hand, with the phone sideways ---------- */
+const cfit_={};function cardFit(){if(!F)return;const on=sideways();for(const el of $('hand').children){const p=el.querySelector('p');if(!p)continue;if(!on){if(p.dataset.fit){p.style.removeProperty('font-size');delete p.dataset.fit}continue}
+ const key=CW+el._h;let z=cfit_[key];if(!z){const c=el.cloneNode(true),box=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()},q=c.querySelector('p');c.className=el.className.replace(/\b(sel|held|aim|armed|raised|behind)\b/g,'');c.style.cssText='visibility:hidden;transform:none;transition:none;animation:none';$('fly').append(c);const w=c.getBoundingClientRect(),t=c.querySelector('h3'),s=c.querySelector('small'),up=t&&t.offsetHeight?box(t).bottom-CW*.02:w.top+w.height*.56,lo=s&&s.offsetHeight?box(s).top+CW*.012:w.bottom-w.height*.05;
+  for(z=.125;z>.066;z-=.003){q.style.setProperty('font-size',(z*CW).toFixed(2)+'px','important');const b=box(q);if(b.top>=up&&b.bottom<=lo&&b.left>w.left+CW*.05&&b.right<w.right-CW*.05)break}c.remove();if(document.fonts?.status!=='loading')cfit_[key]=z}
+ p.style.setProperty('font-size',`calc(var(--cw)*${z.toFixed(4)})`,'important');p.dataset.fit=1}}
+
 function arrange(){const H=$('hand'),els=[...H.children].filter(e=>e!==held?.el),n=els.length,W=H.clientWidth,small=innerWidth<=600||sideways(),top=H.clientHeight-CW*1.5-6-(sideways()?4:0);if(!n){slots=[];return}
  const gap=Math.min(CW*(sideways()?1:small?.9:.93),(W-CW-12)/Math.max(1,n-1)),x0=(W-CW-gap*(n-1))/2,lift=sideways()?1.45:small?1.2:1.28,push=Math.min(CW*.4,Math.max(0,CW*(lift+1)/2-gap));H.classList.toggle('lapped',gap<CW*.7);slots=els.map((e,i)=>x0+gap*i);
  els.forEach((el,i)=>{const m=(n-1)/2,d=m?(i-m)/m:0,on=i===sel,bend=Math.min(n,8)/8;let x=slots[i],y=top+d*d*(small?9:17)*bend+(small?0:3),r=d*(small?3:6.5)*bend;
@@ -4706,7 +4716,6 @@ function neck(){swellLoad();if(fret)return fret.wake();const d=document.createEl
  const SAY={lycan:'The claw is your pick now.',snally:'The beak bars the body.',qallu:'Sinew for the low strings.',joro:'Black silk for the high strings.',worm:'The ring of teeth sits in the soundhole. It turns by itself.',nuck:'The spine runs the length of the neck.',siren:'The throat bone holds the strings up.',levi:'Scales, all along the body.',manan:'The wing bone braces the neck.',chenoo:'The heart of ice beats inside.',hecat:'The hand holds the neck for you.'};
  const news=()=>{const all=note.slain.filter(k=>SAY[k]),seen=store.get('gtr',[]),n=all.filter(k=>!seen.includes(k));if(!n.length)return;fresh=n;freshT=performance.now();store.set('gtr',all)},newsText=()=>fresh.length&&performance.now()-freshT<9000?fresh.length>1?`${fresh.length} relics are part of your guitar now.`:SAY[fresh[0]]:'';
  let pick=null;
- const lamp_=document.createElement('i');lamp_.className='hitlight_';document.body.append(lamp_);let la_=null;const glow_=()=>{if(!coarse()||quiet())return;lamp_.style.top=d.style.top;lamp_.style.height=d.style.height;la_?.cancel();la_=lamp_.animate([{opacity:1},{opacity:1,offset:.22},{opacity:0}],{duration:300,easing:'ease-out'})};
  let fitK='';const fit=()=>{const h=NL?{top:innerHeight*(innerWidth<700?.88:.93)}:sideways()?{top:innerHeight-$('hand').offsetHeight*.53}:$('hand').getBoundingClientRect(),s=NL?{top:0}:$('stage').getBoundingClientRect(),cw=NL?0:CW,bot=h.top-cw*.3-8,w=innerWidth,hh=Math.round(Math.max(sideways()?100:130,Math.min(w<=600?198:Math.max(182,Math.min(260,w*.142)),bot-s.top-50))),top=Math.max(0,s.top);{const k=[top,bot,hh,wear('pick'),innerWidth].join();topC=bot-hh;if(k===fitK)return;fitK=k}d.style.cssText=`top:${top}px;height:${bot-top+4}px;${pickCursor()}`;c.style.cssText=wd.style.cssText=ln.style.cssText=`top:${bot-hh-top}px;height:${hh}px`;hint.style.bottom=hh+2+'px';const dd=Math.min(coarse()?1.5:2,devicePixelRatio||1);if(w!==W||hh!==H||dd!==D){W=w;H=hh;D=dd;c.width=wd.width=W*D;c.height=wd.height=H*D;woodOn=null;small=W/H<4.7?1:0;hx=W*(small?.77:.645);ys=[0,1,2,3,4,5].map(i=>H*(.24+.104*i))}dT=top;stkPlace()};let dT=0;
  const wards=()=>{const w=small?.1:.212,q=2**(1/12),X=n=>.52+w*(q**(24-n)-1)/(q-1),o=[];for(const[n,k]of[[24,0],[19,2],[17,3],[15,4],[12,1]]){const c=(X(n)+X(n-1))/2,z=(X(n-1)-X(n))*(small?.95:.70);if(hx-(c+z*.36)*H>0)o.push([hx-c*H,k,z*H])}for(const s of[-1,1])o.push([hx+s*.395*H,1,.1*H]);return o.slice(0,RIFFN)};
  const bar=(X,a,w,col)=>{if(a<=.01)return;x.globalAlpha=a*.7;x.fillStyle='#0a0302';x.fillRect(X-w/2-2.5,ys[0]-12,w+5,ys[5]-ys[0]+24);x.globalAlpha=a;x.fillStyle=col;x.fillRect(X-w/2,ys[0]-10,w,ys[5]-ys[0]+20)};
@@ -4735,9 +4744,9 @@ function neck(){swellLoad();if(fret)return fret.wake();const d=document.createEl
   if(S?.t0)slCount(x,S,t,hx,(ys[0]+ys[5])/2,H);if(cue_&&!taught&&lesson())ghostPick(x,S,t,hx,ys[0],ys[5]);
   x.globalAlpha=1};
  const cross=(y0,y1,px,at_)=>{const dir=y1>y0?1:-1,L=dir>0?[0,1,2,3,4,5]:[5,4,3,2,1,0];for(const i of L){const s=ys[i];if((y0<s)===(y1<s))continue;const now=performance.now();pick={x:px??hx,y:s,d:dir,t:now};if(dir!==pk.dir){const f=pk.dir;pk.dir=dir;pk.n=0;if(soloing&&(f||!pk.tp))pk.done=0}pk.n++;pk.any=1;amp[i]=7;born[i]=now;if(pk.n<3&&!soloing)sfx('pluck',{g:.28,r:1.6-i*.16,vary:.01});
-  if(pk.n>=(soloing?2:3)&&!pk.done){pk.done=1;glow_();hitT=at_||now;strum(dir);hitT=0}}};
+  if(pk.n>=(soloing?2:3)&&!pk.done){pk.done=1;hitT=at_||now;strum(dir);hitT=0}}};
  const rake=dir=>{const now=performance.now();pick={x:hx,y:ys[dir>0?5:0],d:dir,t:now};for(let i=0;i<6;i++){amp[i]=7;born[i]=now+(dir>0?i:5-i)*6}};
- let tapD=-1,tapT=0;const tap=q=>{if(q.tp||q.done)return;q.tp=q.any=q.done=1;if(up_&&!soloing&&performance.now()-(up_.t0||0)<380)return;tapD=q.t-tapT<900?-tapD:1;tapT=q.t;glow_();rake(tapD);hitT=q.ts||q.t;strum(tapD);hitT=0;lastTap=performance.now()};
+ let tapD=-1,tapT=0;const tap=q=>{if(q.tp||q.done)return;q.tp=q.any=q.done=1;if(up_&&!soloing&&performance.now()-(up_.t0||0)<380)return;tapD=q.t-tapT<900?-tapD:1;tapT=q.t;rake(tapD);hitT=q.ts||q.t;strum(tapD);hitT=0;lastTap=performance.now()};
  const TP=new Map(),STAMP=e=>{const t=e.timeStamp;return t>0&&Math.abs(performance.now()-t)<400?t:0};
  d.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(owner!=null||e.button>0))return;e.preventDefault();TP.set(e.pointerId,e.clientY);try{d.setPointerCapture(e.pointerId)}catch{}const Y_=e.clientY-topC;
   if(owner!=null){/* the other thumb, while the first is still down */if(pk?.tp&&e.pointerType!=='mouse'&&Y_>H*.1&&performance.now()-pk.t>70){pk={y:pk.y,y0:pk.y,n:0,dir:0,done:0,any:0,t:performance.now(),far:0,ts:STAMP(e),on:1};tap(pk)}return}owner=e.pointerId;pk={y:Y_,y0:Y_,n:0,dir:0,done:0,any:0,t:performance.now(),far:0,ts:STAMP(e),on:e.pointerType!=='mouse'&&Y_>H*.1};if(pk.on){const q=pk;setTimeout(()=>{if(pk===q&&!q.any&&Math.abs(q.y-q.y0)<5)tap(q)},28)}if(e.pointerType==='mouse'&&Y_>H*.1){pk.done=pk.any=1;rake(1);strum(1)}});
