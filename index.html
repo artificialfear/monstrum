@@ -1483,6 +1483,42 @@ body:not(.fight):has(#over:not([hidden])) #altar,body.reading #altar{content-vis
 #oss .oatk.ogun::before{font-size:21px}
 }
 #oss .otag.pk_{width:44px}
+
+/* ---- a card fight with the phone sideways: whole cards, with the globe and the turn button in the corners either side of them (Mat, Dec 29, 1:08 pm: "make cards fit on screen during the battle even if things need to shrink") ---- */
+@media(min-width:640px) and (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+#game{min-height:0;height:100dvh;padding-bottom:0;--gl:clamp(96px,30vh,124px);--rt:146px}
+#game #hand{height:calc(max(76px,28.8vh)*1.5 + 12px)!important;margin:0 calc(var(--rt) - 14px) 0 calc(var(--gl) + 2px)}
+#game #me{height:0;padding:0;margin:0;display:block;position:static}
+#game #me .who:has(.orb){position:fixed;left:0;bottom:0;z-index:5;margin:0}
+#game #me .orb{--w:var(--gl);margin:0}
+#game #me #energy{position:fixed;left:calc(var(--gl)*.5 - 36px);bottom:calc(var(--gl)*.80);z-index:6;width:72px;height:56px;font-size:22px;margin:0}
+#game #end{position:fixed;right:8px;bottom:8px;margin:0;z-index:5}
+#game #me #piles{position:fixed;right:28px;bottom:66px;margin:0!important;z-index:5;gap:18px}
+#game #me #piles #kitb{position:absolute;right:-8px;bottom:calc(100% + 12px);margin:0}
+#hand .card h3,#fly .card h3{font-size:calc(var(--cw)*.113)}#hand .card.long h3,#fly .card.long h3{font-size:calc(var(--cw)*.095)}
+#game #me #mysts{position:fixed;left:calc(var(--gl) + 10px)!important;right:auto!important;bottom:calc(var(--hh,180px) + 3px);max-width:calc(100vw - var(--gl) - var(--rt) - 14px);display:flex;flex-wrap:wrap;gap:3px;z-index:4;margin:0}
+#game #clock{max-width:30%;font-size:15px;line-height:1.2}
+#game:has(#mysts:not(:empty)) #clock{bottom:34px}
+#hand .card p,#fly .card p{font-size:calc(var(--cw)*.125);line-height:1.1}#hand .card.wordy p,#fly .card.wordy p{font-size:calc(var(--cw)*.1)}#hand .card small,#fly .card small{font-size:calc(var(--cw)*.09)}
+#hand .card.crowd p,#fly .card.crowd p{font-size:calc(var(--cw)*.074)}
+/* the guitar needs the room, so the rest of the hand sinks while it's up */
+body.strumming #hand{translate:0 47%}
+#hand{transition:translate .2s,opacity .22s}
+/* the pages with a choice on them: the strange lights, the camp and the fork */
+#over:has(#sheet>.map){padding:2px 12px}
+#sheet>.map{max-width:660px;padding:3.6vh 40px 3vh}
+#sheet>.map h2{font-size:clamp(23px,8.2vh,32px);line-height:1;margin:0 0 2px}
+#sheet>.map>p{font-size:clamp(14px,4.5vh,17px);line-height:1.15;margin:0 0 1.6vh}
+#sheet>.map .vital{margin-top:3px;margin-bottom:0;zoom:.72}
+#sheet>.map .routes{gap:clamp(4px,1.6vh,7px)}
+#sheet>.map .route{padding:4px 10px 4px 5px;gap:13px;min-height:44px}
+#sheet>.map .route i{flex-basis:clamp(38px,13.5vh,54px);height:clamp(38px,13.5vh,54px)}
+#sheet>.map .route b{font-size:clamp(17px,5.4vh,21px);line-height:1.05}
+#sheet>.map .route em{font-size:clamp(13.5px,4.1vh,16px);line-height:1.12;margin-top:1px}
+#sheet>.map .route u{margin-top:3px;gap:4px}#sheet>.map:not(.camped) .route u{position:absolute;right:12px;top:50%;translate:0 -50%;margin:0;max-width:54%;justify-content:flex-end}#sheet>.map .route s{font-size:12.5px;padding:2px 6px 3px}
+#sheet>.map .routes::before{display:none}
+#sheet>.map.camped{max-width:760px}#sheet>.map.camped .routes{grid-template-columns:1fr 1fr;gap:8px 14px}
+}
 </style>
 <script>
 {
@@ -2501,7 +2537,7 @@ const cards=new WeakMap();let slots=[],held=null,down=null,CW=158;
 const place=(el,x,y,r=0,s=1)=>{el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s})`};
 const build=k=>{const t=document.createElement('template');t.innerHTML=card(k,0);const el=t.content.firstChild;el._k=k;el._h=t.innerHTML;return el};
 const pile=id=>{const h=$('hand').getBoundingClientRect(),p=mid($(id));return{x:p.x-h.left-CW/2,y:p.y-h.top-CW*.75}};
-function dealHand(){const H=$('hand');CW=innerWidth<=600?Math.round(Math.max(124,Math.min(146,innerHeight*.182))):158;H.style.height=innerWidth<=600?Math.round(CW*1.5+32)+'px':'';H.style.setProperty('--cw',CW+'px');$('fly').style.setProperty('--cw',CW+'px');
+function dealHand(){const H=$('hand');CW=innerWidth<=600?Math.round(Math.max(124,Math.min(146,innerHeight*.182))):sideways()?Math.round(Math.max(76,Math.min(150,innerHeight*.288))):158;H.style.height=innerWidth<=600?Math.round(CW*1.5+32)+'px':sideways()?Math.round(CW*1.5+12)+'px':'';$('game').style.setProperty('--hh',H.style.height||'256px');H.style.setProperty('--cw',CW+'px');$('fly').style.setProperty('--cw',CW+'px');
  const keep=new Set(F.hand);let out=0,fresh=[];
  for(const el of[...H.children])if(!keep.has(el._k)){el.remove();if(!quiet()&&el._live!==false)toss(el,out++)}
  F.hand.forEach((k,i)=>{let el=cards.get(k);if(!el||el.parentNode!==H){el=build(k);cards.set(k,el);H.append(el);fresh.push(el)}
@@ -2510,8 +2546,8 @@ function dealHand(){const H=$('hand');CW=innerWidth<=600?Math.round(Math.max(124
  arrange();
  if(!quiet())fresh.forEach((el,i)=>{sfx('draw',{at:i*65+70,g:.5,r:.94+i*.03});const p=pile('pdb'),o={duration:430,delay:i*65,fill:'backwards'};backed(el,o);el.animate([{transform:`translate(${p.x}px,${p.y}px) rotate(-24deg) rotateY(-180deg) scale(.16)`,opacity:0},{opacity:1,offset:.12},{transform:`translate(${lerp(p.x,el._x,.55)}px,${Math.min(p.y,el._y)-70}px) rotate(-10deg) rotateY(-90deg) scale(.78)`,offset:.5},{transform:el.style.transform.replace(' scale(',' rotateY(0deg) scale('),opacity:1}],o)});
  if(fresh.length)bump('pdb')}
-function arrange(){const H=$('hand'),els=[...H.children].filter(e=>e!==held?.el),n=els.length,W=H.clientWidth,small=innerWidth<=600,top=H.clientHeight-CW*1.5-6;if(!n){slots=[];return}
- const gap=Math.min(CW*(small?.9:.93),(W-CW-12)/Math.max(1,n-1)),x0=(W-CW-gap*(n-1))/2,lift=small?1.2:1.28,push=Math.min(CW*.4,Math.max(0,CW*(lift+1)/2-gap));H.classList.toggle('lapped',gap<CW*.7);slots=els.map((e,i)=>x0+gap*i);
+function arrange(){const H=$('hand'),els=[...H.children].filter(e=>e!==held?.el),n=els.length,W=H.clientWidth,small=innerWidth<=600||sideways(),top=H.clientHeight-CW*1.5-6-(sideways()?4:0);if(!n){slots=[];return}
+ const gap=Math.min(CW*(sideways()?1:small?.9:.93),(W-CW-12)/Math.max(1,n-1)),x0=(W-CW-gap*(n-1))/2,lift=sideways()?1.45:small?1.2:1.28,push=Math.min(CW*.4,Math.max(0,CW*(lift+1)/2-gap));H.classList.toggle('lapped',gap<CW*.7);slots=els.map((e,i)=>x0+gap*i);
  els.forEach((el,i)=>{const m=(n-1)/2,d=m?(i-m)/m:0,on=i===sel,bend=Math.min(n,8)/8;let x=slots[i],y=top+d*d*(small?9:17)*bend+(small?0:3),r=d*(small?3:6.5)*bend;
   if(sel>=0&&!on)x+=Math.sign(i-sel)*push/Math.abs(i-sel)**1.4;{const sl=Math.min(17,gap*.6);x=sel>=0&&!on?(i<sel?Math.max(x,-10+i*sl):Math.min(x,W-CW+10-(n-1-i)*sl)):Math.max(-10,Math.min(W-CW+10,x))}
   if(on){x=Math.max(CW*(lift-1)/2,Math.min(W-CW*(1+(lift-1)/2),x));y=H.clientHeight-CW*1.5*(1+(lift-1)/2)-4;r=0}
@@ -4671,7 +4707,7 @@ function neck(){swellLoad();if(fret)return fret.wake();const d=document.createEl
  const news=()=>{const all=note.slain.filter(k=>SAY[k]),seen=store.get('gtr',[]),n=all.filter(k=>!seen.includes(k));if(!n.length)return;fresh=n;freshT=performance.now();store.set('gtr',all)},newsText=()=>fresh.length&&performance.now()-freshT<9000?fresh.length>1?`${fresh.length} relics are part of your guitar now.`:SAY[fresh[0]]:'';
  let pick=null;
  const lamp_=document.createElement('i');lamp_.className='hitlight_';document.body.append(lamp_);let la_=null;const glow_=()=>{if(!coarse()||quiet())return;lamp_.style.top=d.style.top;lamp_.style.height=d.style.height;la_?.cancel();la_=lamp_.animate([{opacity:1},{opacity:1,offset:.22},{opacity:0}],{duration:300,easing:'ease-out'})};
- let fitK='';const fit=()=>{const h=NL?{top:innerHeight*(innerWidth<700?.88:.93)}:$('hand').getBoundingClientRect(),s=NL?{top:0}:$('stage').getBoundingClientRect(),cw=NL?0:CW,bot=h.top-cw*.3-8,w=innerWidth,hh=Math.round(Math.max(130,Math.min(w<=600?198:Math.max(182,Math.min(260,w*.142)),bot-s.top-50))),top=Math.max(0,s.top);{const k=[top,bot,hh,wear('pick'),innerWidth].join();topC=bot-hh;if(k===fitK)return;fitK=k}d.style.cssText=`top:${top}px;height:${bot-top+4}px;${pickCursor()}`;c.style.cssText=wd.style.cssText=ln.style.cssText=`top:${bot-hh-top}px;height:${hh}px`;hint.style.bottom=hh+2+'px';const dd=Math.min(coarse()?1.5:2,devicePixelRatio||1);if(w!==W||hh!==H||dd!==D){W=w;H=hh;D=dd;c.width=wd.width=W*D;c.height=wd.height=H*D;woodOn=null;small=W/H<4.7?1:0;hx=W*(small?.77:.645);ys=[0,1,2,3,4,5].map(i=>H*(.24+.104*i))}dT=top;stkPlace()};let dT=0;
+ let fitK='';const fit=()=>{const h=NL?{top:innerHeight*(innerWidth<700?.88:.93)}:sideways()?{top:innerHeight-$('hand').offsetHeight*.53}:$('hand').getBoundingClientRect(),s=NL?{top:0}:$('stage').getBoundingClientRect(),cw=NL?0:CW,bot=h.top-cw*.3-8,w=innerWidth,hh=Math.round(Math.max(sideways()?100:130,Math.min(w<=600?198:Math.max(182,Math.min(260,w*.142)),bot-s.top-50))),top=Math.max(0,s.top);{const k=[top,bot,hh,wear('pick'),innerWidth].join();topC=bot-hh;if(k===fitK)return;fitK=k}d.style.cssText=`top:${top}px;height:${bot-top+4}px;${pickCursor()}`;c.style.cssText=wd.style.cssText=ln.style.cssText=`top:${bot-hh-top}px;height:${hh}px`;hint.style.bottom=hh+2+'px';const dd=Math.min(coarse()?1.5:2,devicePixelRatio||1);if(w!==W||hh!==H||dd!==D){W=w;H=hh;D=dd;c.width=wd.width=W*D;c.height=wd.height=H*D;woodOn=null;small=W/H<4.7?1:0;hx=W*(small?.77:.645);ys=[0,1,2,3,4,5].map(i=>H*(.24+.104*i))}dT=top;stkPlace()};let dT=0;
  const wards=()=>{const w=small?.1:.212,q=2**(1/12),X=n=>.52+w*(q**(24-n)-1)/(q-1),o=[];for(const[n,k]of[[24,0],[19,2],[17,3],[15,4],[12,1]]){const c=(X(n)+X(n-1))/2,z=(X(n-1)-X(n))*(small?.95:.70);if(hx-(c+z*.36)*H>0)o.push([hx-c*H,k,z*H])}for(const s of[-1,1])o.push([hx+s*.395*H,1,.1*H]);return o.slice(0,RIFFN)};
  const bar=(X,a,w,col)=>{if(a<=.01)return;x.globalAlpha=a*.7;x.fillStyle='#0a0302';x.fillRect(X-w/2-2.5,ys[0]-12,w+5,ys[5]-ys[0]+24);x.globalAlpha=a;x.fillStyle=col;x.fillRect(X-w/2,ys[0]-10,w,ys[5]-ys[0]+20)};
  const mark=(X,a,k)=>slDraw(x,k,k*3+1,X,ys,a);
@@ -6247,7 +6283,7 @@ addEventListener('resize',()=>{if(!T_.hidden&&!turning)setTome()});
 $('resume').onclick=()=>howHard(()=>{G=goodRun(store.get('run',null));if(!G){store.set('run',null);return home()}hush();sfx('start',{g:1.35,vary:0,dip:.72,back:3.2});openSong(G.ch||='lycan');(G.ch==='heart'?heartGate:q=>openBook(G.ch,q,1,null,0,1))(()=>{G=goodRun(store.get('run',null));mood('far');if(G){reroll_(G.map);go()}else home()})});
 for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>{if(b.dataset.open==='album')return album();if(b.dataset.open==='endless')return void($('title').hidden||(nlOpen()?rip(endless,1):nlShut()));const f={margins,hunts,media,help,collection,plunder}[b.dataset.open];if(f===margins&&SPEED&&ac&&clip.summon?.length&&!$('title').hidden){hushRip=1;sfx('summon',{g:1,vary:0});opened=0}$('title').hidden?f():rip(f,1);hushRip=0};
 addEventListener('keydown',e=>{if(!F||tipping||!$('over').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key>='1'&&e.key<='9')play(e.key-1);else if(e.key.toLowerCase()==='e')endTurn()});
-addEventListener('resize',show);
+addEventListener('resize',()=>{show();clearTimeout(show.t_);show.t_=setTimeout(()=>F&&show(),140)});
 
 /* ---------- What does this do? ---------- */
 const WORDS=[['block','Block','Soaks up damage. Whatever’s left is gone at the start of your next turn.'],['burns?','Burns','Once you play it, it’s gone until your next fight.'],['silver','Silver','Some things hate it. The Lycanthrope takes double from it as a beast, and half from everything else.'],['ranged','Ranged','Reaches things that are out of arm’s length, like something in the air.'],['heals?','Heal','Gives back health, but never more than you started with.'],['energy','Energy','What you spend to play cards. You get 3 each turn, and what you don’t spend is lost.'],['fade','Fade','It takes half damage until its next turn.'],['steal your best card','Steal','It takes one of your cards. Bring it down to get it back.'],['drag you under','Under the ice','You have a few breaths. Hurt her enough to surface before they run out.'],['crack the ice','The ice','Every crack brings her closer to breaking through.'],['eat half your block','Eats block','Half the block you have is gone before it hits.']];
