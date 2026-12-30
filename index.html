@@ -1538,6 +1538,118 @@ body.strumming #hand{translate:0 47%}
 #game #me #energy{position:absolute;left:52px;bottom:104px;z-index:6;margin:0;width:72px;height:58px;font-size:22px}
 }
 @media(min-width:900px) and (max-width:1239.9px) and (min-height:521px){#game #hand{margin-right:20px}}
+/* ---------- Every page on a phone held sideways (audit, Dec 29) ----------
+   These were built for tall screens: the picture or the heading took the height and the words, prices and buttons fell off.
+   A page with one big picture, or a pick of cards, now puts it beside the words. Things for sale are a list of two columns, like the upright phone's. */
+@media(min-width:640px) and (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+/* a pick of cards after a fight: words on the left, cards on the right, whole */
+#sheet:has(>.picks.spoils){position:relative;box-sizing:border-box;min-height:calc(100dvh - 40px);padding:0 calc(var(--pw) + 18px) 0 6px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;text-align:center}
+#sheet:has(>.picks.spoils){--cw_:min(176px,calc((100dvh - 34px)*.6667),calc((100vw - 238px)/3 - 10px));--pw:calc(3*var(--cw_) + 20px)}
+#sheet:has(>.picks.spoils>:nth-child(4)){--cw_:min(176px,calc((100dvh - 34px)*.6667),calc((100vw - 222px)/4 - 8px));--pw:calc(4*var(--cw_) + 30px)}
+#sheet:has(>.picks.spoils)>*{margin:0!important;max-width:100%}
+#sheet:has(>.picks.spoils)>.picks.spoils{position:absolute;right:0;top:50%;translate:0 -50%;width:var(--pw);display:flex!important;flex-wrap:nowrap!important;gap:10px!important;max-width:none}
+#sheet>.picks.spoils>.card{flex:0 0 var(--cw_)!important;width:var(--cw_)!important;height:auto!important;aspect-ratio:2/3!important}
+#sheet>.picks.spoils>.card h3{font-size:calc(var(--cw_)*.113)!important}
+#sheet>.picks.spoils>.card.long h3{font-size:calc(var(--cw_)*.092)!important}
+#sheet>.picks.spoils>.card.xlong h3{font-size:calc(var(--cw_)*.08)!important}
+#sheet>.picks.spoils>.card p{font-size:calc(var(--cw_)*.101)!important;line-height:1.05!important}
+#sheet>.picks.spoils>.card.wordy p{font-size:calc(var(--cw_)*.09)!important;line-height:1.03!important}
+#sheet>.picks.spoils>.card.crowd p{font-size:calc(var(--cw_)*.076)!important;line-height:1.02!important}
+#sheet>.picks.spoils>.card small{font-size:calc(var(--cw_)*.08)!important}
+#sheet:has(>.picks.spoils)>h2{font-size:clamp(23px,8.4vh,34px)!important;line-height:1.02!important}
+#sheet:has(>.picks.spoils)>h2.nowtake{font-size:clamp(17px,5.6vh,23px)!important}
+#sheet:has(>.picks.spoils)>p{font-size:clamp(13.5px,4.2vh,16px);line-height:1.18}
+#sheet:has(>.picks.spoils) .vital{margin:2px 0 4px}#sheet:has(>.picks.spoils) .hp{width:200px!important;zoom:.92}
+#sheet:has(>.picks.spoils)>.row2{flex-wrap:wrap;gap:2px 16px;justify-content:center}
+
+/* one card that's yours now: the card on the left, the words on the right */
+#sheet>.gotone,#sheet:has(>.picks.born){--cw_:min(228px,calc((100dvh - 44px)*.655));position:relative;box-sizing:border-box;min-height:calc(100dvh - 40px);display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:0 24px 0 calc(var(--cw_) + 12vw)!important;text-align:center}
+#sheet>.gotone>*,#sheet:has(>.picks.born)>*{margin:0!important;max-width:100%}
+#sheet>.gotone>.picks,#sheet:has(>.picks.born)>.picks{position:absolute;left:7vw;top:50%;translate:0 -50%;width:var(--cw_)}
+#sheet>.gotone .card,#sheet>.picks.born>.card{width:var(--cw_)!important;flex:0 0 var(--cw_)!important;height:auto!important;aspect-ratio:2/3!important}
+#sheet>.gotone .card h3,#sheet>.picks.born>.card h3{font-size:calc(var(--cw_)*.1)!important}
+#sheet>.gotone .card.long h3,#sheet>.picks.born>.card.long h3{font-size:calc(var(--cw_)*.088)!important}
+#sheet>.gotone .card[data-c^=b-worm] h3{font-size:calc(var(--cw_)*.08)!important}
+#sheet>.gotone .card p,#sheet>.picks.born>.card p{font-size:calc(var(--cw_)*.074)!important;line-height:1.05!important}
+#sheet>.gotone .card small,#sheet>.picks.born>.card small{font-size:calc(var(--cw_)*.066)!important}
+#sheet>.gotone h2.itsdead,#sheet:has(>.picks.born)>h2{font-size:clamp(27px,9.4vh,40px)!important}
+
+/* the endings and the relics: the picture on the left */
+#sheet:has(>:is(canvas.heart,img.big,.fell)){--pic:min(38vw,calc(100dvh - 60px));position:relative;box-sizing:border-box;min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0 18px 0 calc(var(--pic) + 40px)!important;text-align:center}
+#sheet:has(>:is(canvas.heart,img.big,.fell))>*{margin:0!important;max-width:100%}
+#sheet:has(>:is(canvas.heart,img.big,.fell))>:is(canvas.heart,img.big){position:absolute;left:10px;top:50%;translate:0 -50%;width:var(--pic)!important;height:auto!important;max-height:calc(100dvh - 60px)}
+#sheet:has(>:is(canvas.heart,img.big,.fell)) h2{font-size:clamp(25px,8.4vh,36px)!important;margin:0!important}
+#sheet:has(>:is(canvas.heart,img.big,.fell)) p{font-size:clamp(14px,4.3vh,17px)!important;line-height:1.18!important;margin:0!important;max-width:100%}
+#sheet:has(>:is(canvas.heart,img.big,.fell)) p.say{font-size:clamp(17px,5.6vh,22px)!important}
+#sheet:has(>.fell)>.fell{position:static!important;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
+#sheet:has(>.fell)>.fell>i{position:absolute!important;left:calc(var(--pic)*-.86 - 30px);top:calc(50% + 28px);translate:0 -50%;width:calc(var(--pic)*.72)!important;margin:0!important}
+#sheet:has(>canvas.heart)>.stake{width:min(250px,56vh)!important;padding:4px 10px!important}
+#sheet:has(>:is(canvas.heart,img.big))>.picks{gap:4px 16px!important;align-items:center}
+
+/* things for sale: two columns, each its picture, what it does and its price */
+#sheet>.pedd_~h2{font-size:clamp(23px,7.6vh,30px)!important;margin:0!important;line-height:1}
+#sheet:has(>.pedd_){padding:0 6px!important}
+#over:has(>#sheet>.pedd_){padding-block:8px!important}
+#sheet>.pedd_~.have{margin:3px auto 6px!important;flex-wrap:nowrap;font-size:14px;gap:16px}
+#sheet>.pedd_~.have>span:not(.purse){display:flex;align-items:center;gap:14px;line-height:1.15;text-align:left}
+#sheet>.pedd_~.have .hp{width:210px!important;margin:0!important;zoom:.9}
+#sheet>.pedd_~.have .vital{flex:none}
+#sheet>.pedd_~.have .purse{zoom:.85;flex:none}
+#sheet>.pedd_~.picks,#sheet .gifts .picks:has(>.ware),.gifts #sheet .picks:has(>.ware),#sheet.gifts .picks:has(>.ware),#sheet .picks.gifts:has(>.ware){display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 12px!important;margin:0 auto 8px!important;max-width:800px}
+#sheet>.pedd_~.picks.offers_{grid-template-columns:minmax(0,560px)!important;justify-content:center}
+.picks>.card.tall.ware.ware{display:grid!important;grid-template-columns:clamp(58px,19vh,76px) minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:12px;align-content:center;width:auto!important;height:auto!important;min-height:clamp(58px,19vh,76px);aspect-ratio:auto!important;padding:4px 10px 4px 0!important;text-align:left;background-color:#0c0908!important;background-size:clamp(58px,19vh,76px) auto,100% 100%!important;background-position:0 50%,0 0!important;background-repeat:no-repeat!important;box-shadow:none}
+.picks>.card.ware.ware>.fr{display:none}
+.picks>.card.ware.ware>*{position:static!important}
+.picks>.card.tall.ware.ware>h3{grid-area:1/2;display:block;height:auto!important;font-size:clamp(17px,5.2vh,20px)!important;line-height:1.02;white-space:nowrap;color:#e9b878!important;text-shadow:none!important;text-align:left}
+.picks>.card.tall.ware.ware>p{grid-area:2/2;display:block;height:auto!important;font-size:clamp(13.5px,4vh,15.5px)!important;line-height:1.08!important;color:#f0dfbb!important;text-align:left;margin:0!important}
+.picks>.card.tall.ware.ware>p b{color:#ff8a6a}
+.picks>.card.ware.ware>.foot{grid-area:1/3/3;align-self:center;display:flex;flex-direction:column!important;align-items:center;gap:4px!important}
+.picks>.card.ware.ware>.foot em{color:#d6bb84!important}
+.picks.offers_>.card.ware.ware{grid-template-columns:clamp(58px,19vh,76px) minmax(0,1fr) 0!important}
+.shelved .sitting .wick{width:70px!important;height:clamp(58px,20vh,84px)!important}
+.shelved .sitting h2{font-size:clamp(26px,8.6vh,36px)}
+.shelved .sitting .have{font-size:15px;gap:4px;line-height:1.2}
+
+/* the collection: a low shelf, and nine tabs that keep off each other */
+.bcase{padding:62px 44px 20px!important;background-position:0 52px!important;margin-bottom:8px}
+.bcase::before{background-size:44px auto,44px auto;-webkit-mask:linear-gradient(90deg,#000 44px,#0000 44px calc(100% - 44px),#000 calc(100% - 44px));mask:linear-gradient(90deg,#000 44px,#0000 44px calc(100% - 44px),#000 calc(100% - 44px))}
+.bcase::after{height:66px;background-size:auto 66px;top:-6px}
+.bcase>.ctabs{margin:-60px -34px 12px!important;min-height:44px;gap:0!important;justify-content:space-between!important}
+.bcase>.ctabs button{flex:0 0 auto!important;min-width:max-content!important;min-height:44px;font-size:clamp(14.5px,2.04vw,18px)!important;padding:4px 5px!important}
+.bcase>h2.onboard{display:none}
+.bcase>.have.onboard2{margin:0 0 8px;font-size:15px}.bcase>.have.onboard2 .purse{zoom:.85}
+.shelved #sheet>.sitting:has(+.bcase){margin-bottom:-6px}
+.shelved .sitting:has(+.bcase) .wick{height:44px!important;width:50px!important}
+
+/* the page that says what a sign means */
+.signnote{padding:8px!important}.signnote .leaf{padding:16px 34px 14px!important;max-height:calc(100dvh - 12px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;width:min(620px,92vw)!important;max-width:none!important;text-align:left}
+.signnote .leaf>*{grid-column:2}
+.signnote .leaf>.sg.sg{grid-column:1;grid-row:1/9;margin:0!important;width:min(150px,40vh)!important;height:min(150px,40vh)!important}
+.signnote .leaf>.btn{justify-self:start}
+}
+/* shorter still: the game inside another app */
+@media(min-width:640px) and (max-height:340px) and (orientation:landscape) and (pointer:coarse){
+#sheet .pause{margin-top:0!important;gap:2px!important}.pause .quiet{min-height:44px!important}
+#sheet>h2,.pause h2{font-size:26px!important;margin-bottom:3px!important}
+#sheet>p,.pause p{margin-bottom:5px!important}
+#over{padding-top:10px!important}
+.btn.btn:not(#start,#resume){min-height:42px!important;font-size:19px!important}
+#over.dock_::after{height:84px}
+/* cards whole above the button */
+#sheet>.picks:not(.spoils,.look,.born,.gifts):has(>.card:not(.ware)){zoom:.76}
+#sheet>.pedd_~h2{font-size:20px!important}#sheet>.pedd_~.have{margin:0 auto 3px!important}
+#sheet>.pedd_~.picks{gap:3px 12px!important;margin-bottom:3px!important}
+.picks>.card.tall.ware.ware{min-height:54px;padding-block:2px!important}
+.shelved .sitting:not(:has(+.bcase)) .wick{height:46px!important;width:44px!important}
+.shelved .sitting h2{font-size:24px!important}.shelved .sitting .have{font-size:13.5px;flex-direction:row!important;align-items:center!important}
+.shelved .sitting .purse{zoom:.8;flex:none}
+}
+/* a small laptop: the camp's choices in two columns, clear of the fire */
+@media(min-width:900px) and (min-height:521px) and (max-height:720px){#sheet>.map.camped{max-width:860px!important}#sheet>.map.camped .routes{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}#sheet>.map.camped .routes::before{display:none}}
+/* the satchel can't be scrolled out of its own page: putting the focus on a charm slid it all up, cut its top off and showed a line across the leaves */
+.bag_{overflow:clip!important}@media(min-aspect-ratio:1/1){.bag_ .bg_{--gs:3.7}}
+/* being hit shakes the energy itself; the globe has its own knock (orb.js). Shaking the row they're in un-pinned them: anything fixed inside a moving box is placed from that box, so the globe jumped to the middle (Mat, Dec 29, 8:35 pm) */
+#game #me.hit{animation:none}#game #me.hit #energy{animation:shk_ .22s}@keyframes shk_{25%{translate:-6px}75%{translate:6px}}
 </style>
 <script>
 {
@@ -1636,15 +1748,15 @@ function fitFoe(){fitFoe0();const im=$('foeimg'),a=im?.dataset?.art,e=BIGGER[a];
  const w=Math.min(w0*1.06,W*(small?1.16:.80)/ex,(H-(small?66+b0:-26))*ar/(1+e[1]+f));im.style.width=w+'px';im.style.left=`calc(50% + ${(w*(e[0]-e[2])/2).toFixed(1)}px)`;im.style.bottom=b0+w/ar*f+'px'}
 function fitFoe0(){const s=$('stage'),im=$('foeimg');if(!im||!F)return;const W=s.clientWidth,H=s.clientHeight,k=Math.max(W/1280,H/420),key=im.className.split(' ')[0],T=TITAN[key];
  if(inkRun()&&document.body.classList.contains('looking')){const q=T?[T[1],T[2]]:printOf(key)||(key==='air'||key==='land'?[983,1132]:[1404,1042]),ar=q[0]/q[1],R=s.getBoundingClientRect(),V=innerHeight,w=Math.min(innerWidth*.96,V*.9*ar);im.style.width=w+'px';im.style.left=innerWidth/2-R.left+'px';im.style.bottom=R.bottom-(V+w/ar)/2+'px';if(F.e.key==='heart')setTimeout(()=>{if(F?.e.key==='heart')heartFace()},320);return}
- if(T&&inkRun()){const[,w0,h0,z=1,wz=1,dy=0]=T,ar=w0/h0,small=phone(),look=document.body.classList.contains('looking'),foot=small&&!look?$('clock').hidden?0:$('clock').offsetHeight*.45:0,room=look?H+(small?120:150):H-(small?60:H<230?-6:6)-foot,w=Math.min(room*ar*z,W*(small?look?1.1:1.12:.78)*wz);im.style.width=w+'px';im.style.left='50%';im.style.bottom=(small?Math.max(0,(room-w/ar)*.35)+foot:-H*.02)+dy*H+'px';if(F.e.key==='heart')heartFace();return}
+ if(T&&inkRun()){const[,w0,h0,z=1,wz=1,dy=0]=T,ar=w0/h0,small=phone(),look=document.body.classList.contains('looking'),foot=small&&!look?$('clock').hidden?0:$('clock').offsetHeight*.45:0,room=look?H+(small?120:150):H-(small?60:sideways()?15+H*Math.max(-.02,dy-.02):H<230?-6:6)-foot,w=Math.min(room*ar*(sideways()&&!look?Math.min(z,1):z),W*(small?look?1.1:1.12:.78)*wz);im.style.width=w+'px';im.style.left='50%';im.style.bottom=(small?Math.max(0,(room-w/ar)*.35)+foot:-H*.02)+dy*H+'px';if(F.e.key==='heart')heartFace();return}
  if(inkRun()){const p=printOf(key),sky=key==='air'||key==='land',q=p||(sky?[983,1132,1]:[1404,1042,1]),ar=q[0]/q[1];
 
  if(sky&&document.body.classList.contains('looking')){const w=Math.min(W*1.02,(H+170)*ar*.96);im.style.width=w+'px';im.style.left='50%';im.style.bottom=H-w/ar-12+'px';return}
- if(sky){const small=phone(),foot=small?($('clock').hidden?0:$('clock').offsetHeight)*.35:0,room=H-(small?66:4)+(H<230?14:key==='land'?26:0)-foot,w=Math.min(room*ar*(key==='air'?.9:1.04),W*(small?key==='air'?.86:1.04:.7));im.style.width=w+'px';im.style.left='50%';im.style.bottom=(key==='air'?H*.1+foot:foot-H*.03)+'px';return}
+ if(sky){const small=phone(),foot=small?($('clock').hidden?0:$('clock').offsetHeight)*.35:0,room=H-(small?66:sideways()?14:4)+(sideways()?0:H<230?14:key==='land'?26:0)-foot,w=Math.min(room*ar*(key==='air'?.9:1.04),W*(small?key==='air'?.86:1.04:.7));im.style.width=w+'px';im.style.left='50%';im.style.bottom=(key==='air'?H*.1+foot:foot-H*.03)+'px';return}
  if(phone()&&document.body.classList.contains('looking')){const w=Math.min(W*(p?.98:1.04),(H+90)*ar*.98);im.style.width=w+'px';im.style.left='50%';im.style.bottom=Math.max(p?0:-20,(H-w/ar)*.4)+'px';return}
  if(phone()){const foot=Math.max(56,$('clock').hidden?6:$('clock').offsetHeight+($('mysts').childElementCount?42:4)),wide=p&&!TALL[key]&&ar>1,top=p?key==='pack'?104:wide?68:62:52,room=H-top-(p?foot:0),w=Math.min(room*ar*(p?1:1.06),W*(wide?({boar:1,alpha:.97,shiner:.94,yow:1.06,revenue:1.02,cattle:1.08})[key]||.95:p?TALL[key]?.98:.66:1.5)),up=p?foot+Math.max(0,room-w/ar)*.42:0;
   im.style.width=w+'px';im.style.bottom=up+'px';im.style.left=wide&&w>W*.96&&key!=='yow'?W*.015+w/2+'px':p&&ar<1&&!TALL[key]?key==='villager'?'35%':key==='hanged'?'33%':key==='vultures'?'43%':'41%':'50%';return}
- im.style.left='';const top=p?H<230?6:p[0]>p[1]?84:52:H<230?-10:-44;im.style.bottom=p?'0px':'';im.style.width=Math.min((H-top)*ar*q[2],W*(p?p[0]>p[1]?.74:.6:1.1))+'px';return}const fit=Math.min(1,(W-12)/(k*SPAN[key]));im.style.width=(WIDE[key]||720)*k*fit+'px'}
+ im.style.left='';const top=p?H<230?6:p[0]>p[1]?84:52:sideways()?8:H<230?-10:-44;im.style.bottom=p?'0px':'';im.style.width=Math.min((H-top)*ar*q[2],W*(p?p[0]>p[1]?.74:.6:1.1))+'px';return}const fit=Math.min(1,(W-12)/(k*SPAN[key]));im.style.width=(WIDE[key]||720)*k*fit+'px'}
 const ICON={blade:'M18 48L62 12L70 10L68 18L30 52ZM14 44L34 58L28 60L20 54L10 64L4 58L14 50Z',shield:'M40 6L64 14Q64 44 40 62Q16 44 16 14ZM40 14L40 54Q57 40 57 19Z',claw:'M14 8Q30 34 22 62Q12 36 14 8ZM36 4Q52 34 42 66Q32 36 36 4ZM58 8Q74 34 64 62Q54 36 58 8Z',drop:'M40 6Q60 36 56 46A17 17 0 0 1 24 46Q22 36 40 6Z',moon:'M48 8A27 27 0 1 0 64 50A24 24 0 1 1 48 8Z',flame:'M40 4Q60 26 56 44Q54 62 40 62Q24 62 24 44Q26 34 34 28Q34 38 40 40Q46 26 40 4Z',trap:'M8 40L16 20L22 38L30 16L36 38L44 16L50 38L58 16L64 38L72 20L74 40Q40 62 8 40Z',eye:'M6 34Q40 2 74 34Q40 66 6 34ZM40 20A14 14 0 1 0 40.1 20ZM40 28A6 6 0 1 1 39.9 28Z',leaf:'M40 64L38 40Q14 40 12 16Q34 16 39 34Q42 10 64 6Q68 32 42 42L43 64Z'};
 
 /* ---------- Rules ---------- */
@@ -3177,9 +3289,9 @@ async function heart(c,from,to,ms=700,wait0=0){let im;try{im=await heartArt()}ca
  const step=t=>{if(!c.isConnected||c._id!==id)return;let done=true;const o=from.map((v,i)=>{if(!n.includes(i))return v;const k=Math.max(0,Math.min(1,(t-t0-lag(i))/ms));if(k<1)done=false;const e=to[i]>v?(k<.35?ease(k/.35)*.3:.3+.74*ease((k-.35)/.65)-(k>.85?(k-.85)/.15*.04:0)):ease(k);return lerp(v,to[i],e)});paintHeart(c,im,done?to:o);if(!done)requestAnimationFrame(step)};requestAnimationFrame(step)}
 // One beat is two thumps. `f` is fear, from 0 to 1.
 function thump(f,g,el){const gap=lerp(260,130,f);if(g>.01){sfx('heartbeat',{g,r:1,vary:.02,dip:f>.65?.2:0,back:.1});sfx('heartbeat',{g:g*.7,r:1.16,vary:.02,at:gap})}
- if(el&&!quiet()){const k=lerp(.012,.05,f),d=gap+230;el.animate([{scale:1},{scale:1+k,offset:70/d},{scale:1,offset:.45},{scale:1+k*.6,offset:(gap+60)/d},{scale:1}],{duration:d,easing:'ease-out'})}}
+ if(el&&!quiet()){const k=lerp(.012,.05,f),d=gap+230;if(el.className==='ob_')el.animate([{filter:'brightness(1)'},{filter:`brightness(${1+k*11})`,offset:70/d},{filter:'brightness(1)',offset:.45},{filter:`brightness(${1+k*7})`,offset:(gap+60)/d},{filter:'brightness(1)'}],{duration:d,easing:'ease-out'});else el.animate([{scale:1},{scale:1+k,offset:70/d},{scale:1,offset:.45},{scale:1+k*.6,offset:(gap+60)/d},{scale:1}],{duration:d,easing:'ease-out'})}}
 let pulse=0;function heartRate(){clearTimeout(pulse);if(!SPEED)return;const beat=()=>{if(!F||!SPEED)return;const w=G.hp/G.max,f=Math.max(0,Math.min(1,(1-w)/.92))**1.5;
-  if($('over').hidden&&!document.hidden&&G.hp>0){thump(f,Math.max(0,(.72-w)/.62)**1.2*1.1,$('myhp'));if(w<.45&&!quiet())$('dread').animate([{opacity:0},{opacity:(.45-w)*1.9,offset:.25},{opacity:0}],{duration:Math.min(700,lerp(900,380,f)),easing:'ease-out'})}
+  if($('over').hidden&&!document.hidden&&G.hp>0){thump(f,Math.max(0,(.72-w)/.62)**1.2*1.1,$('myhp').querySelector('.ob_')||$('myhp'));if(w<.45&&!quiet())$('dread').animate([{opacity:0},{opacity:(.45-w)*1.9,offset:.25},{opacity:0}],{duration:Math.min(700,lerp(900,380,f)),easing:'ease-out'})}
   pulse=setTimeout(beat,60000/lerp(58,152,f))};pulse=setTimeout(beat,900)}
 const lone=()=>!$('tome').hidden&&!!document.querySelector('#tome .tb>.pg .heart.lone');
 function slowBeat(){clearTimeout(slowBeat.t);const rd=!$('tome').hidden,c=document.querySelector(rd?'#tome .tb>.pg .heart':'#sheet .heart');if(!c||!rd&&$('over').hidden||!SPEED)return;if(!document.hidden)thump(.35,.95,c);slowBeat.t=setTimeout(slowBeat,60000/lerp(44,96,note.slain.length/11))}
