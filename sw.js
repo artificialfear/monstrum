@@ -9,4 +9,4 @@ async function piece(r,range){const b=await r.arrayBuffer(),m=/bytes=(\d*)-(\d*)
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;const range=q.headers.get('range'),k=key(q.url);
  if(q.mode==='navigate'||/index\.html$/.test(u.pathname))return e.respondWith((async()=>{const c=await caches.open(C);try{const r=await Promise.race([fetch(q.url,{cache:'no-cache'}),new Promise((_,x)=>setTimeout(()=>x(1),3500))]);if(r.ok){c.put(key('index.html'),r.clone());c.put(key('./'),r.clone())}return r}catch{return await c.match(key('index.html'))||fetch(q)}})());
  e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(k);if(h)return range?piece(h,range):h;const r=await fetch(q,{cache:'no-cache'});if(!range&&r.ok&&r.status===200)c.put(k,r.clone()).catch(()=>{});return r})())});
-// d5f4205e67ad390d
+// 6a3e91b333e4c31e
