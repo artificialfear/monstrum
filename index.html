@@ -4594,7 +4594,7 @@ const PICKI={"A":[0,3],"As":[3,3],"B":[6,3],"C":[9,3],"Cs":[12,3],"D":[15,3],"Ds
 function pickLoad(){if(pickA||pickT||!ac||!meatOf())return;pickT=1;fetch('snd/pick.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new OfflineAudioContext(1,1,44100).decodeAudioData(b)).then(b=>{pickA=b}).catch(()=>{setTimeout(()=>pickT=0,5000)})}
 let chugT=0;const fastNow=()=>{const n=performance.now(),f=n-chugT<210;chugT=n;return f};
 function* shelf(x,R,f,dB){const A=10**(dB/40),w=2*Math.PI*f/R,c=Math.cos(w),q=2*Math.sqrt(A)*Math.sin(w)/1.414,a0=A+1-(A-1)*c+q,b0=A*(A+1+(A-1)*c+q)/a0,b1=-2*A*(A-1+(A+1)*c)/a0,b2=A*(A+1+(A-1)*c-q)/a0,a1=2*(A-1-(A+1)*c)/a0,a2=(A+1-(A-1)*c-q)/a0;let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){if(!(i&4095))yield;const v=x[i],y=b0*v+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=y;x[i]=y}return x}
-const PKDOWN=[1150,-6.5],UPR=[850,4.5],UPB=[850,3];
+const PKDOWN=[1150,-5.5],UPR=[850,2],UPB=[850,.8];
 function meat(b,k,fast){const m=meatOf();if(!m||!b)return b;if(!pickA){pickLoad();return b}const ring=k[0]!=='c',I=PICKI[k.replace(/^(chug|ring|big)/,'')];if(!I)return b;let o=meatB.get(b);if(!o)meatB.set(b,o={});const K=m+(fast?'f':'');if(o[K])return o[K];
  if(ring){meatWant=[b,k,0];return b}
  const w=meatMake(b,k,fast,m,o,K);let z;do z=w.next();while(!z.done);return z.value}
